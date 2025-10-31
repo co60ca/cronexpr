@@ -1,7 +1,8 @@
 /*!
  * Copyright 2013 Raymond Hill
+ * Copyright 2025 Maeve Kennedy
  *
- * Project: github.com/gorhill/cronexpr
+ * Project: github.com/co60ca/cronexpr
  * File: main.go
  * Version: 1.0
  * License: GPL v3 see <https://www.gnu.org/licenses/gpl.html>

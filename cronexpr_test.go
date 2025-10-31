@@ -1,7 +1,8 @@
 /*!
  * Copyright 2013 Raymond Hill
+ * Copyright 2025 Maeve Kennedy
  *
- * Project: github.com/gorhill/cronexpr
+ * Project: github.com/co60ca/cronexpr
  * File: cronexpr_test.go
  * Version: 1.0
  * License: pick the one which suits you best:
@@ -17,8 +18,6 @@ package cronexpr
 import (
 	"testing"
 	"time"
-
-	"github.com/co60ca/cronexpr"
 )
 
 /******************************************************************************/
@@ -462,7 +461,7 @@ func TestBackwardExpressions(t *testing.T) {
 	for _, test := range cronbackwardtests {
 		for _, times := range test.times {
 			from, _ := time.Parse("2006-01-02 15:04:05", times.from)
-			expr, err := cronexpr.Parse(test.expr)
+			expr, err := Parse(test.expr)
 			if err != nil {
 				t.Errorf(`cronexpr.Parse("%s") returned "%s"`, test.expr, err.Error())
 			}
@@ -532,7 +531,7 @@ func TestLastN(t *testing.T) {
 	ts := "2015-01-02 08:44:30"
 	expr := "0 0 * * 6#5"
 	from, _ := time.Parse(layout, ts)
-	result := cronexpr.MustParse(expr).
+	result := MustParse(expr).
 		LastN(from, uint(len(expected)))
 	if len(result) != len(expected) {
 		t.Errorf(`MustParse("%s").LastN("%s", 5):\n"`, expr, ts)
@@ -582,7 +581,7 @@ func TestLastN_every5min(t *testing.T) {
 	ts := "2013-09-02 09:08:32"
 	cron := "*/5 * * * *"
 	from, _ := time.Parse(layout, ts)
-	result := cronexpr.MustParse(cron).
+	result := MustParse(cron).
 		LastN(from, uint(len(expected)))
 	if len(result) != len(expected) {
 		t.Errorf(`MustParse("%s").LastN("%s", 5):\n"`, cron, ts)
@@ -597,9 +596,9 @@ func TestLastN_every5min(t *testing.T) {
 	}
 }
 
-// Issue: https://github.com/gorhill/cronexpr/issues/16
+// Issue: https://github.com/co60ca/cronexpr/issues/16
 func TestInterval_Interval60Issue(t *testing.T) {
-	_, err := cronexpr.Parse("*/60 * * * * *")
+	_, err := Parse("*/60 * * * * *")
 	if err == nil {
 		t.Errorf("parsing with interval 60 should return err")
 	}
