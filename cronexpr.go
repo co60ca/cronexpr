@@ -1,7 +1,8 @@
 /*!
  * Copyright 2013 Raymond Hill
+ * Copyright 2025 Maeve Kennedy
  *
- * Project: github.com/gorhill/cronexpr
+ * Project: github.com/co60ca/cronexpr
  * File: cronexpr.go
  * Version: 1.0
  * License: pick the one which suits you :
@@ -24,7 +25,7 @@ import (
 /******************************************************************************/
 
 // A Expression represents a specific cron time expression as defined at
-// <https://github.com/gorhill/cronexpr#implementation>
+// <https://github.com/co60ca/cronexpr#implementation>
 type Expression struct {
 	expression             string
 	secondList             []int
@@ -48,7 +49,7 @@ type Expression struct {
 
 // MustParse returns a new Expression pointer. It expects a well-formed cron
 // expression. If a malformed cron expression is supplied, it will `panic`.
-// See <https://github.com/gorhill/cronexpr#implementation> for documentation
+// See <https://github.com/co60ca/cronexpr#implementation> for documentation
 // about what is a well-formed cron expression from this library's point of
 // view.
 func MustParse(cronLine string) *Expression {
@@ -63,7 +64,7 @@ func MustParse(cronLine string) *Expression {
 
 // Parse returns a new Expression pointer. An error is returned if a malformed
 // cron expression is supplied.
-// See <https://github.com/gorhill/cronexpr#implementation> for documentation
+// See <https://github.com/co60ca/cronexpr#implementation> for documentation
 // about what is a well-formed cron expression from this library's point of
 // view.
 func Parse(cronLine string) (*Expression, error) {

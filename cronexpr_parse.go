@@ -1,7 +1,8 @@
 /*!
  * Copyright 2013 Raymond Hill
+ * Copyright 2025 Maeve Kennedy
  *
- * Project: github.com/gorhill/cronexpr
+ * Project: github.com/co60ca/cronexpr
  * File: cronexpr_parse.go
  * Version: 1.0
  * License: pick the one which suits you best:
